@@ -9,13 +9,13 @@
   <h2>🔍 FE 가이드</h2>
   <ul>
     <li><a href="https://github.com/pknu-wap/Moadong/wiki/%5BFE%5D-%EA%B0%9C%EB%B0%9C-%EC%BB%A8%EB%B2%A4%EC%85%98">[FE] 개발 컨벤션</a></li>
-<li><a href="https://github.com/pknu-wap/Moadong/wiki/%5BFE%5D-%EB%B3%80%EC%88%98%EB%AA%85-%ED%95%A8%EC%88%98%EB%AA%85-%EC%A0%95%ED%95%98%EB%8A%94-%EA%B8%B0%EC%A4%80">[FE] 변수명 함수명 정하는 기준</a></li>
-    <li><a href="https://github.com/pknu-wap/WABI-FE/wiki/%5BFE%5D-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98">[FE] 사용 라이브러리</a></li>
+    <li><a href="https://github.com/pknu-wap/Moadong/wiki/%5BFE%5D-%EB%B3%80%EC%88%98%EB%AA%85-%ED%95%A8%EC%88%98%EB%AA%85-%EC%A0%95%ED%95%98%EB%8A%94-%EA%B8%B0%EC%A4%80">[FE] 변수명 함수명 정하는 기준</a></li>
+    <li><a href="">[FE] 사용 라이브러리</a></li>
   </ul>
 
   <h2>🎒 BE 가이드</h2>
   <ul>
     <li><a href="https://github.com/pknu-wap/Moadong/wiki/%EB%B0%B1%EC%97%94%EB%93%9C-%EA%B4%80%EB%A0%A8-%EC%96%B8%EC%96%B4-%EB%B0%8F-%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC-%EC%82%AC%EC%9A%A9-%EB%B2%84%EC%A0%84-%EB%B0%8F-%EC%9D%B4%EC%9C%A0"</a>[BE] 언어 & 프레임워크 선택 이유</li>
-<li><a href="https://github.com/pknu-wap/Moadong/wiki/%EB%B0%B1%EC%97%94%EB%93%9C-%EA%B4%80%EB%A0%A8-%EC%96%B8%EC%96%B4-%EB%B0%8F-%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC-%EC%82%AC%EC%9A%A9-%EB%B2%84%EC%A0%84-%EB%B0%8F-%EC%9D%B4%EC%9C%A0"</a>[BE] 사용한 라이브러리</li>
+    <li><a href="https://github.com/pknu-wap/Moadong/wiki/%EB%B0%B1%EC%97%94%EB%93%9C-%EA%B4%80%EB%A0%A8-%EC%96%B8%EC%96%B4-%EB%B0%8F-%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC-%EC%82%AC%EC%9A%A9-%EB%B2%84%EC%A0%84-%EB%B0%8F-%EC%9D%B4%EC%9C%A0"</a>[BE] 사용한 라이브러리</li>
   </ul>
 </nav>
