@@ -18,6 +18,6 @@
   <h2>🎒 BE 가이드</h2>
   <ul>
     <li><a href="https://github.com/pknu-wap/Moadong/wiki/%EB%B0%B1%EC%97%94%EB%93%9C-%EA%B4%80%EB%A0%A8-%EC%96%B8%EC%96%B4-%EB%B0%8F-%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC-%EC%82%AC%EC%9A%A9-%EB%B2%84%EC%A0%84-%EB%B0%8F-%EC%9D%B4%EC%9C%A0"</a>[BE] 언어 & 프레임워크 선택 이유</li>
-    <li><a href="https://github.com/pknu-wap/Moadong/wiki/%EB%B0%B1%EC%97%94%EB%93%9C-%EA%B4%80%EB%A0%A8-%EC%96%B8%EC%96%B4-%EB%B0%8F-%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC-%EC%82%AC%EC%9A%A9-%EB%B2%84%EC%A0%84-%EB%B0%8F-%EC%9D%B4%EC%9C%A0"</a>[BE] 사용한 라이브러리</li>
+    <li><a href="https://github.com/pknu-wap/Moadong/wiki/%EB%B0%B1%EC%97%94%EB%93%9C-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EC%82%AC%EC%9A%A9-%EB%B0%8F-%EC%9D%B4%EC%9C%A0"</a>[BE] 사용한 라이브러리</li>
   </ul>
 </nav>
