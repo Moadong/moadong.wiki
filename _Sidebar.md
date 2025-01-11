@@ -11,6 +11,8 @@
     <li><a href="https://github.com/pknu-wap/Moadong/wiki/%5BFE%5D-%EA%B0%9C%EB%B0%9C-%EC%BB%A8%EB%B2%A4%EC%85%98">[FE] 개발 컨벤션</a></li>
     <li><a href="https://github.com/pknu-wap/Moadong/wiki/%5BFE%5D-%EB%B3%80%EC%88%98%EB%AA%85-%ED%95%A8%EC%88%98%EB%AA%85-%EC%A0%95%ED%95%98%EB%8A%94-%EA%B8%B0%EC%A4%80">[FE] 변수명 함수명 정하는 기준</a></li>
     <li><a href="">[FE] 사용 라이브러리</a></li>
+<li><a href="https://github.com/pknu-wap/Moadong/wiki/%5BFE%5D-PR-%EC%BB%A8%EB%B2%A4%EC%85%98-&-%EB%A6%AC%EB%B7%B0-%EA%B7%9C%EC%B9%99">[FE] Git 컨벤션 & 리뷰 규칙</a></li>
+
   </ul>
 
   <h2>🎒 BE 가이드</h2>
