@@ -23,7 +23,7 @@ feature, refactor (issue에 따라)
 
 
 
-## FE PR 컨벤션
+## PR 컨벤션
 
 **제목**
 
