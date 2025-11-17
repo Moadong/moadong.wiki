@@ -10,7 +10,8 @@
 <ul>
   <li><a href="https://github.com/Moadong/moadong/wiki/ADR%EC%9D%B4%EB%9E%80%3F">ADR이란?</a></li>
   <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90001">ADR-001: 서비스명 정하기</a></li>
-  <li><a href="https://github.com/Moadong/moadong/wiki/ADR-002:">ADR-002: [두 번째 결정]</a></li>
+  <li><a href="https://github.com/Moadong/moadong/wiki/ADR-002:">ADR-002: 멀티레포 vs 모노레포</a></li>
+  <li><a href="https://github.com/Moadong/moadong/wiki/ADR-002:">ADR-003: 멀티레포 vs 모노레포</a></li>
 </ul>
 
 
