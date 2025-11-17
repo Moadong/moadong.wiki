@@ -6,6 +6,15 @@
     <li><a href="">Git 전략</a></li>
   </ul>
 
+<h2>📝 ADR (기술 결정 기록)</h2>
+<ul>
+  <li><a href="">ADR이란?</a></li>
+  <li><a href="">ADR-001: [첫 번째 결정]</a></li>
+  <li><a href="">ADR-002: [두 번째 결정]</a></li>
+</ul>
+
+
+
   <h2>🔍 FE 가이드</h2>
   <ul>
     <li><a href="https://github.com/pknu-wap/Moadong/wiki/%5BFE%5D-%EA%B0%9C%EB%B0%9C-%EC%BB%A8%EB%B2%A4%EC%85%98">[FE] 개발 컨벤션</a></li>
@@ -22,3 +31,5 @@
     <li><a href="https://github.com/pknu-wap/Moadong/wiki/%EB%B0%B1%EC%97%94%EB%93%9C-%EA%B0%9C%EB%B0%9C-%EC%BB%A8%EB%B2%A4%EC%85%98"</a>[BE] 개발 컨벤션</li>
   </ul>
 </nav>
+
+
