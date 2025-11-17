@@ -8,7 +8,7 @@
 
 <h2>📝 ADR (기술 결정 기록)</h2>
 <ul>
-  <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90001:-%EC%84%9C%EB%B9%84%EC%8A%A4%EB%AA%85-%EC%A0%95%ED%95%98%EA%B8%B0">ADR이란?</a></li>
+  <li><a href="https://github.com/Moadong/moadong/wiki/ADR%EC%9D%B4%EB%9E%80%3F">ADR이란?</a></li>
   <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90001:-%EC%84%9C%EB%B9%84%EC%8A%A4%EB%AA%85-%EC%A0%95%ED%95%98%EA%B8%B0">ADR-001: 서비스명 정하기</a></li>
   <li><a href="https://github.com/Moadong/moadong/wiki/ADR-002:-%EB%A9%80%ED%8B%B0%EB%A0%88%ED%8F%AC-vs-%EB%AA%A8%EB%85%B8%EB%A0%88%ED%8F%AC">ADR-002: 멀티레포 vs 모노레포</a></li>
   <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90003:-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5">ADR-003: 브랜치 전략</a></li>
