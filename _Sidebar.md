@@ -8,7 +8,7 @@
 
 <h2>📝 ADR (기술 결정 기록)</h2>
 <ul>
-  <li><a href="">ADR이란?</a></li>
+  <li><a href="https://github.com/Moadong/moadong/wiki/ADR%EC%9D%B4%EB%9E%80%3F">ADR이란?</a></li>
   <li><a href="">ADR-001: [첫 번째 결정]</a></li>
   <li><a href="">ADR-002: [두 번째 결정]</a></li>
 </ul>
