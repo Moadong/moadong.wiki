@@ -14,6 +14,7 @@
   <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90003:-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5">ADR-003: 브랜치 전략</a></li>
   <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90006:-%EB%B0%B0%ED%8F%AC-%EC%95%84%ED%82%A4%ED%85%8D%EC%B3%90-%EA%B2%B0%EC%A0%95">ADR-006: 배포 아키텍쳐 결정</a></li>
   <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90007:-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%97%85%EB%A1%9C%EB%93%9C-%EB%B0%A9%EC%8B%9D-%EA%B2%B0%EC%A0%95">ADR-007: 이미지 업로드 방식 결정</a></li>
+  <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90008:-%ED%99%8D%EB%B3%B4-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%82%A4%EB%A5%BC-%EB%8F%99%EC%95%84%EB%A6%AC-%EA%B8%B0%EC%A4%80%EC%9C%BC%EB%A1%9C-%EC%9E%A1%EB%8A%94%EB%8B%A4">ADR-008: 홍보 이미지 키를 동아리 기준으로 잡는다</a></li>
 </ul>
 
 
