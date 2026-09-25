@@ -236,10 +236,6 @@ R2 이벤트 알림(Queues → Workers)은 Workers 유료 플랜이 맞습니다
 
 ## 참고 자료
 
-- Go 변환 서버: `image-converting-server` (2026-01-25 ~ 2026-02-22, 28커밋)
-- 백엔드 연동 지점: `moadong/media/webhook/` — `ImageConversionCompletedWebhookController`(`POST /api/webhook/conversion-batch`), `WebpMigrationService`, `ConversionBatchAdminController`
-- 프론트 표시 크기 근거: `ClubDetailPage.styles.ts`(`ContentWrapper` max-width 1180px, `LeftSection` width 400px, gap 24px → `RightSection` 756px), `ClubFeed.styles.ts`(4열·gap 4px·aspect 4/5 → 186px)
-- 탭·지연로딩 근거: `ClubDetailPage.tsx`(기본 탭 `TAB_TYPE.INTRO`, 탭 전환이 `display` 토글), `ClubFeed.tsx`(`DESKTOP_EAGER_IMAGE_COUNT=15`, `MOBILE_EAGER_IMAGE_COUNT=6`)
 - [Cloudflare Images — Transformations 개요](https://developers.cloudflare.com/images/optimization/transformations/overview/) — 외부 저장(R2) 원본 지원, 존 활성화 필요
 - [Cloudflare Images — 가격](https://developers.cloudflare.com/images/pricing/) — Free 월 5,000 unique, 초과 시 `9422` 에러
 - [R2 presigned URL 지원 오퍼레이션](https://developers.cloudflare.com/r2/api/s3/presigned-urls/) — POST 미지원 (ADR‐007 근거)
