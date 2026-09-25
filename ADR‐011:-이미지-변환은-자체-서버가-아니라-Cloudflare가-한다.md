@@ -17,11 +17,18 @@
 
 **활동사진 원본이 4000×3000급입니다.** 표본 12장의 너비 중앙값이 4000px이고, 커버 중에는 10285×6854(70MP)짜리도 있었습니다.
 
-**그런데 화면에서 쓰는 슬롯은 292px입니다.** `ClubDetailPage.styles.ts`의 컨테이너 max-width 1180px을 `ClubFeed.styles.ts`가 4열(gap 4px)로 나눈 값이에요. **선형 13.7배, 픽셀 수로는 약 187배를 더 보내고 있었습니다.**
+**그런데 화면에서 쓰는 슬롯은 186px입니다.**
+
+```
+ContentWrapper  max-width 1180px  (display: flex, gap 24px)
+  ├ LeftSection   width 400px 고정  ← 프로필 카드
+  └ RightSection  나머지 756px      ← 활동사진이 여기 들어갑니다
+      └ PhotoGrid  4열, gap 4px  →  (756 − 12) ÷ 4 = 186px
+```
+
+**선형 21.5배, 픽셀 수로는 약 462배를 더 보내고 있었습니다.**
 
 크기별로 보면 로고는 문제가 아니었습니다(중앙값 8KB). 무거운 건 커버(중앙 55KB·평균 124KB)와 활동사진(중앙 66KB·평균 116KB·**최대 576KB**)이에요.
-
-**그리고 지연 로딩이 이걸 가려주지 않습니다.** `ClubFeed.tsx`가 데스크톱은 앞 15장, 모바일은 앞 6장을 `loading="eager"`로 즉시 받습니다(`DESKTOP_EAGER_IMAGE_COUNT`, `MOBILE_EAGER_IMAGE_COUNT`). 상세에 들어가는 순간 그만큼이 통째로 내려와요.
 
 상세 진입 1회당 실측 전송량입니다.
 
@@ -30,7 +37,9 @@
 | 데스크톱 | 724 KB | **2,798 KB** |
 | 모바일 | 367 KB | **2,296 KB** |
 
-**이건 크론에 리사이즈를 안 붙여서 생긴 게 아니라, 지금 구조로는 붙일 수가 없어서 생긴 문제입니다.** 저장 파일 하나가 곧 크기 하나거든요. 그리드용 작은 버전과 전체보기용 큰 버전을 동시에 가지려면 크기별로 파일을 여러 벌 만들어 저장하고, 프론트에 `srcset`을 깔고, DB 스키마에 변형 목록을 들고 있어야 합니다.
+⚠️ **이 표의 숫자는 이 ADR의 근거가 아닙니다.** 상당 부분이 아래 "범위 밖에서 같이 발견한 것"의 별도 결함에서 나오고, 그건 Cloudflare로 고쳐지지 않습니다. **이 ADR의 근거는 "장당 바이트"입니다.**
+
+**그리고 이건 크론에 리사이즈를 안 붙여서 생긴 게 아니라, 지금 구조로는 붙일 수가 없어서 생긴 문제입니다.** 저장 파일 하나가 곧 크기 하나거든요. 그리드용 작은 버전과 전체보기용 큰 버전을 동시에 가지려면 크기별로 파일을 여러 벌 만들어 저장하고, 프론트에 `srcset`을 깔고, DB 스키마에 변형 목록을 들고 있어야 합니다.
 
 <br />
 
@@ -45,6 +54,14 @@ https://cdn.moadong.com/cdn-cgi/image/format=auto,width=584/<원본 경로>
 ```
 
 `format=auto`가 요청 브라우저의 `Accept` 헤더를 보고 **AVIF → WebP → 원본** 순으로 지원되는 가장 효율적인 포맷을 고릅니다. `width=`로 표시 크기에 맞춰 줄이고요. 원본은 건드리지 않으니 전체보기(`PhotoModal`)는 원본을 그대로 쓰면 됩니다.
+
+### 사실 이게 제일 큰 이유입니다 — 지금 방식은 되돌릴 수 없어요
+
+지금 크론은 변환본으로 **원본을 덮어씁니다.** 한 번 돌면 원본 파일은 사라져요. 해상도는 유지되니 실질 화질 손실은 없지만, **되돌릴 수 없는 쓰기를 사용자 데이터에 계속 하고 있다**는 건 그대로입니다.
+
+그리고 이 구조 때문에 "그리드용 작은 것 + 모달용 큰 것"을 **영원히 동시에 가질 수 없습니다.** 저장된 파일이 하나뿐이니까요. 반면 Transformations는 원본을 한 번도 건드리지 않고, 필요한 크기를 요청 시점에 만듭니다.
+
+성능 숫자가 아니라 **이쪽이 더 결정적입니다.** 같은 이득을 원본을 파괴하지 않고 얻을 수 있다면 그쪽을 고르는 게 맞아요.
 
 ### 먼저 바로잡을 것 — "Workers가 유료라서" 가 아니었습니다
 
@@ -83,9 +100,17 @@ R2 이벤트 알림(Queues → Workers)은 Workers 유료 플랜이 맞습니다
 
 **1. AVIF가 실제로 서빙됩니다.** 9건이 AVIF로 나갔어요. 지원 브라우저에는 자동으로 한 단계 더 좋은 포맷이 갑니다.
 
-**2. 이미 WebP인 파일도 84% 줄었습니다.** 이게 핵심이에요. 포맷 최적화는 Go 서버가 이미 해둔 상태였는데도 그만큼 줄었다는 건, **레버가 포맷이 아니라 크기·품질에 있었다**는 뜻입니다. 앞에서 잰 "4000px을 292px 슬롯에 넣고 있다"와 같은 이야기예요.
+**2. 이미 WebP인 파일도 84% 줄었습니다.** 이게 핵심이에요. 포맷 최적화는 Go 서버가 이미 해둔 상태였는데도 그만큼 줄었다는 건, **레버가 포맷이 아니라 크기·품질에 있었다**는 뜻입니다. 앞에서 잰 "4000px을 186px 슬롯에 넣고 있다"와 같은 이야기예요.
 
 다만 대시보드가 파라미터 조합별로 분해해주지는 않아서, **74.2%가 리사이즈와 품질 중 어디서 얼마씩 왔는지는 이 집계만으로는 못 가릅니다.** 리사이즈 없이 포맷만 바꾼 단건 대조가 −51.4%였으니, 나머지는 크기·품질 쪽이라고 보는 게 합리적입니다.
+
+**표시 크기에 맞췄을 때의 절감** — 실제 활동사진 12장을 186px 슬롯에 맞춰 다시 인코딩해본 결과입니다(WebP q82).
+
+| 대상 폭 | 12장 합계 | 절감 |
+|---|---|---|
+| 원본 그대로 | 3,561 KB | — |
+| `width=372` (DPR2) | 339 KB | **−90.5%** |
+| `width=186` (DPR1) | 100 KB | **−97.2%** |
 
 **지연** — 첫 변환은 약 1초 걸리고, 이후 같은 URL은 엣지 캐시에서 바로 나옵니다.
 
@@ -155,8 +180,36 @@ R2 이벤트 알림(Queues → Workers)은 Workers 유료 플랜이 맞습니다
 - **실제 LCP·FCP 변화 미측정.** 전송량이 줄면 보통 같이 좋아지지만, 그건 추론이지 측정이 아닙니다.
 - **`eager` 15장이 실제로 폴드 위인지 미확인.** 폴드 아래라면 체감 개선이 숫자보다 작을 수 있어요.
 - **표본 한계.** 동아리 10곳을 뽑아 이미지가 있는 6곳을 쟀습니다.
+- **`display: none` 상태의 `eager` 이미지가 실제로 내려오는지 네트워크 탭 미검증.** 코드·사양 기준 판단입니다.
 
 2번 단계 배포 후에 상세 페이지 LCP를 전후로 재서 이 문서에 덧붙이는 게 맞습니다.
+
+<br />
+
+## 범위 밖에서 같이 발견한 것
+
+**이 ADR의 결정과는 별개의 결함이고, Cloudflare로 고쳐지지 않습니다.** 재면서 나왔으니 적어둡니다.
+
+**활동사진은 기본 탭이 아닌데도 다운로드됩니다.**
+
+`ClubDetailPage.tsx`의 탭 전환이 이렇게 돼 있어요.
+
+```jsx
+<div style={{ display: activeTab === TAB_TYPE.INTRO  ? 'block' : 'none' }}>  // 기본값
+<div style={{ display: activeTab === TAB_TYPE.PHOTOS ? 'block' : 'none' }}>  // ClubFeed
+```
+
+`activeTab`은 URL 쿼리가 없으면 `TAB_TYPE.INTRO`입니다. 즉 상세에 그냥 들어오면 활동사진 탭은 `display: none`이에요.
+
+그런데 `ClubFeed`는 항상 마운트되고, 그 안의 `<img>`가 `loading="eager"`입니다(`DESKTOP_EAGER_IMAGE_COUNT=15`, `MOBILE_EAGER_IMAGE_COUNT=6`). **`display: none`은 이미지 다운로드를 막지 않습니다.** 결과적으로 **사용자가 활동사진 탭을 누르지 않아도 최대 15장이 내려옵니다.**
+
+앞의 "상세 진입 최대 2,798 KB"는 대부분 여기서 나옵니다. 그래서 그 숫자를 이 ADR의 근거로 쓰면 안 됩니다.
+
+**고치는 방법이 다릅니다.** 탭이 활성일 때만 마운트하거나 `loading="lazy"`로 바꾸면 되고, **프론트 코드 몇 줄이지 Cloudflare와 무관합니다.** 오히려 이쪽이 대부분의 사용자에게는 효과가 더 큽니다 — 바이트가 주는 게 아니라 아예 안 받게 되니까요.
+
+**순서로는 이걸 먼저 고치는 게 맞습니다.** 그러고 나면 이 ADR이 실제로 줄이는 대상은 (1) 항상 보이는 커버 이미지와 (2) 활동사진 탭을 실제로 여는 사용자로 좁아집니다. 그래도 장당 −90.5%는 그대로고, 원본을 파괴하지 않는다는 이유도 그대로예요.
+
+※ `display: none` + `eager` 동작은 코드와 사양으로 확인했고, 실제 네트워크 탭으로 검증하지는 않았습니다. 고치기 전에 한 번 확인하는 게 좋습니다.
 
 <br />
 
@@ -164,7 +217,8 @@ R2 이벤트 알림(Queues → Workers)은 Workers 유료 플랜이 맞습니다
 
 - Go 변환 서버: `image-converting-server` (2026-01-25 ~ 2026-02-22, 28커밋)
 - 백엔드 연동 지점: `moadong/media/webhook/` — `ImageConversionCompletedWebhookController`(`POST /api/webhook/conversion-batch`), `WebpMigrationService`, `ConversionBatchAdminController`
-- 프론트 표시 크기 근거: `ClubDetailPage.styles.ts`(max-width 1180px), `ClubFeed.styles.ts`(4열·gap 4px·aspect 4/5), `ClubFeed.tsx`(`DESKTOP_EAGER_IMAGE_COUNT=15`, `MOBILE_EAGER_IMAGE_COUNT=6`)
+- 프론트 표시 크기 근거: `ClubDetailPage.styles.ts`(`ContentWrapper` max-width 1180px, `LeftSection` width 400px, gap 24px → `RightSection` 756px), `ClubFeed.styles.ts`(4열·gap 4px·aspect 4/5 → 186px)
+- 탭·지연로딩 근거: `ClubDetailPage.tsx`(기본 탭 `TAB_TYPE.INTRO`, 탭 전환이 `display` 토글), `ClubFeed.tsx`(`DESKTOP_EAGER_IMAGE_COUNT=15`, `MOBILE_EAGER_IMAGE_COUNT=6`)
 - [Cloudflare Images — Transformations 개요](https://developers.cloudflare.com/images/optimization/transformations/overview/) — 외부 저장(R2) 원본 지원, 존 활성화 필요
 - [Cloudflare Images — 가격](https://developers.cloudflare.com/images/pricing/) — Free 월 5,000 unique, 초과 시 `9422` 에러
 - [R2 presigned URL 지원 오퍼레이션](https://developers.cloudflare.com/r2/api/s3/presigned-urls/) — POST 미지원 (ADR‐007 근거)
