@@ -124,4 +124,3 @@ https://cdn.moadong.com/cdn-cgi/image/format=auto,width=480,height=600,fit=crop/
 
 - [Cloudflare Images: Transformations 개요](https://developers.cloudflare.com/images/optimization/transformations/overview/)
 - [Cloudflare Images: 가격](https://developers.cloudflare.com/images/pricing/)
-- 조사 과정(원본 보존 여부 확인, Workers 요금 관련 정정, 배포 전 측정, 탭 결함 분석)은 [이전 판](https://github.com/Moadong/moadong/wiki/ADR%E2%80%90011:-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B3%80%ED%99%98%EC%9D%80-%EC%9E%90%EC%B2%B4-%EC%84%9C%EB%B2%84%EA%B0%80-%EC%95%84%EB%8B%88%EB%9D%BC-Cloudflare%EA%B0%80-%ED%95%9C%EB%8B%A4/b0ae055918bd5ad0f7d8bab62288e4254dca7d84)에 있습니다.
