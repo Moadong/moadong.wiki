@@ -1,7 +1,7 @@
 > 작성일: 2026-09-25 | 상태: Accepted<br/>
   결정일자: 2026-09-25
 
-> ⚠️ 변환 소스를 `.webp`로 둔 부분과 모달 본 이미지는 [ADR‐013: 이미지는 원본 그대로 올리고 Cloudflare가 원본에서 변환한다](https://github.com/Moadong/moadong/wiki/ADR%E2%80%90013:-%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%8A%94-%EC%9B%90%EB%B3%B8-%EA%B7%B8%EB%8C%80%EB%A1%9C-%EC%98%AC%EB%A6%AC%EA%B3%A0-Cloudflare%EA%B0%80-%EC%9B%90%EB%B3%B8%EC%97%90%EC%84%9C-%EB%B3%80%ED%99%98%ED%95%9C%EB%8B%A4)으로 대체됐습니다. Go 서버가 만든 `.webp`가 품질 약 1로 인코딩되고 있었습니다.
+> ⚠️ 변환 소스를 `.webp`로 둔 부분은 [ADR‐013: 이미지는 원본 그대로 올리고 Cloudflare가 원본에서 변환한다](https://github.com/Moadong/moadong/wiki/ADR%E2%80%90013:-%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%8A%94-%EC%9B%90%EB%B3%B8-%EA%B7%B8%EB%8C%80%EB%A1%9C-%EC%98%AC%EB%A6%AC%EA%B3%A0-Cloudflare%EA%B0%80-%EC%9B%90%EB%B3%B8%EC%97%90%EC%84%9C-%EB%B3%80%ED%99%98%ED%95%9C%EB%8B%A4)으로 대체됐습니다. Go 서버가 만든 `.webp`가 품질 약 1로 인코딩되고 있었습니다. 모달 본 이미지를 원본으로 두는 결정은 그대로이고, 이제 진짜 원본을 가리킵니다.
 
 관련: [ADR‐007: 이미지 업로드 방식 결정](https://github.com/Moadong/moadong/wiki/ADR%E2%80%90007:-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%97%85%EB%A1%9C%EB%93%9C-%EB%B0%A9%EC%8B%9D-%EA%B2%B0%EC%A0%95) · [ADR‐009: 웹뷰 이미지 업로드는 브리지를 경유하지 않는다](https://github.com/Moadong/moadong/wiki/ADR%E2%80%90009:-%EC%9B%B9%EB%B7%B0-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%97%85%EB%A1%9C%EB%93%9C%EB%8A%94-%EB%B8%8C%EB%A6%AC%EC%A7%80%EB%A5%BC-%EA%B2%BD%EC%9C%A0%ED%95%98%EC%A7%80-%EC%95%8A%EB%8A%94%EB%8B%A4)
 
