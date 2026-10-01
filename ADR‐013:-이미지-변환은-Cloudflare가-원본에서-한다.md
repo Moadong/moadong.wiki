@@ -1,4 +1,4 @@
-> 작성일: 2026-09-28 | 수정일: 2026-09-30 | 상태: Proposed
+> 작성일: 2026-09-28 | 수정일: 2026-10-01 | 상태: Proposed
 
 관련: [ADR‐011: 이미지 변환은 자체 서버가 아니라 Cloudflare가 한다](https://github.com/Moadong/moadong/wiki/ADR%E2%80%90011:-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B3%80%ED%99%98%EC%9D%80-%EC%9E%90%EC%B2%B4-%EC%84%9C%EB%B2%84%EA%B0%80-%EC%95%84%EB%8B%88%EB%9D%BC-Cloudflare%EA%B0%80-%ED%95%9C%EB%8B%A4) · [ADR‐009: 웹뷰 이미지 업로드는 브리지를 경유하지 않는다](https://github.com/Moadong/moadong/wiki/ADR%E2%80%90009:-%EC%9B%B9%EB%B7%B0-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%97%85%EB%A1%9C%EB%93%9C%EB%8A%94-%EB%B8%8C%EB%A6%AC%EC%A7%80%EB%A5%BC-%EA%B2%BD%EC%9C%A0%ED%95%98%EC%A7%80-%EC%95%8A%EB%8A%94%EB%8B%A4)
 
@@ -8,6 +8,10 @@
 > - 근거: 조회가 업로드보다 약 820배 많습니다. 보는 쪽 결과는 Cloudflare가 전부 하든 클라이언트가 먼저 줄이든 거의 같고, 클라이언트가 이기는 건 1년에 약 200번 일어나는 업로드 시간뿐입니다. 업로드가 실제로 불편한지는 아직 계측하지 않았습니다.
 
 ## 왜 이 결정이 필요했나요?
+
+Cloudflare 변환을 붙이기 전(#2110 이전)의 흐름입니다. `cdn.moadong.com`은 처음부터 Cloudflare CDN을 거쳤지만 캐시만 했고, 모든 화면이 원본 해상도 파일을 그대로 받았습니다. #2110 이후로는 동아리 상세에서만 CDN이 이 파일을 소스로 크기를 줄입니다. 크론이 돈 뒤에는 그 소스가 아래의 품질 약 1짜리 `.webp`입니다.
+
+![Go 변환 서버만 쓰던 흐름](images/ADR-013-flow-before.png)
 
 ### Go 서버가 만든 WebP는 품질 약 1이었습니다
 
@@ -36,6 +40,10 @@ Go 변환 서버는 2026-02-22 커밋 `296f64c`("window 호환성 추가")에서
 - 화면별 크기는 지금처럼 `cdnImage()`가 `/cdn-cgi/image/...` 접두사로 만듭니다(그리드 480×600, 커버 1500, 로고 192, 썸네일 88). 홈 목록·지도 카드 로고에도 같은 로고 변환을 겁니다.
 - 모달 본 이미지도 Cloudflare가 긴 변 2400px로 줄여 내려줍니다(레티나 1200px 모달에 필요한 해상도). 슬라이드는 보이는 사진과 양옆만 불러옵니다.
 - Go 변환 서버, 크론, 웹훅, DB URL 치환은 걷어냅니다.
+
+업로드 단계는 그대로이고, 업로드 뒤에 DB URL이 바뀌는 일이 없어집니다. 그림의 `a.jpg`는 관리자가 올린 원본(jpg·jpeg·png)을 줄여 쓴 것입니다. 원본 그림은 [`images/ADR-013-flow.excalidraw`](images/ADR-013-flow.excalidraw)를 excalidraw.com에서 열어 고칠 수 있습니다.
+
+![Cloudflare가 원본에서 변환하는 흐름](images/ADR-013-flow-after.png)
 
 **다른 대안들:**
 
@@ -121,7 +129,7 @@ Mixpanel 2025-10 ~ 2026-09 기준입니다.
 
 1. 모달 슬라이드를 지연 로딩으로 바꿉니다(프론트, #2119).
 2. 홈 목록·지도 카드 로고에 Cloudflare 로고 변환을 겁니다(프론트).
-3. DB의 `.webp` URL을 원본 확장자로 되돌립니다(백엔드). 원본이 없는 3개는 따로 확인합니다.
+3. DB의 `.webp` URL을 원본 확장자로 되돌립니다(백엔드). R2에서 같은 키의 원본을 찾아 그 확장자(jpg·jpeg·png, 대소문자 그대로)로 바꾸고, 원본이 없는 3개는 `.webp`로 둡니다. 활동사진 저장(`POST /feeds`)은 목록의 URL을 전부 R2에 HEAD로 확인해서 하나라도 없으면 요청 전체를 `FILE_NOT_FOUND`로 거절하므로, 없는 파일을 가리키게 하면 그 동아리는 활동사진을 고칠 수 없게 됩니다.
 4. 모달 본 이미지에 Cloudflare 2400px 변환을 겁니다(프론트). 3번과 같은 날 배포합니다.
 5. Go 서버 크론을 멈춥니다.
 6. 백엔드 변환 연동 코드를 제거합니다(`ImageConversionCompletedWebhookController`, `ImageConversionCompletedWebhookService`, `WebpMigrationService`, `ConversionBatchAdminController`와 관련 DTO, `static/dev/index.html`의 변환 배치 UI).
