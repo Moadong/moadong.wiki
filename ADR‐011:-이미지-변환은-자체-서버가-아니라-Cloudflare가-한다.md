@@ -14,6 +14,9 @@
 
 지금까지 이미지 WebP 변환은 별도 Go 서버가 했습니다. R2 버킷을 하루 한 번 스캔해 WebP가 아닌 객체를 변환하고, 같은 경로에 `.webp`로 새로 저장한 뒤 백엔드에 웹훅을 보내 DB의 URL을 바꾸는 구조입니다. 프로덕션 이미지 54장을 확인했더니 전부 `image/webp`로, 서버는 제대로 동작하고 있었습니다.
 
+<img width="900" height="740" alt="ADR-011-전-Go변환서버" src="https://github.com/user-attachments/assets/287b5a82-d63a-425b-a052-cc8c92318ff9" />
+
+
 그런데도 상세 페이지가 무거웠습니다. 변환이 포맷만 바꾸고 크기는 그대로 두고 있었기 때문입니다. 활동사진 원본은 4000×3000급(표본 12장 너비 중앙값 4000px)인데, 데스크톱 상세에서 활동사진 한 칸은 186px입니다(오른쪽 영역 756px을 4열, gap 4px로 나눈 값). 선형으로 21.5배, 픽셀 수로는 약 462배를 더 보내고 있었습니다.
 
 이 문제는 크론에 리사이즈를 빠뜨려서가 아니라, 지금 구조로는 붙일 수 없어서 생겼습니다. 변환 결과가 원본과 같은 크기의 WebP 한 벌뿐이라, 그리드용 작은 버전과 전체보기용 큰 버전을 함께 가지려면 크기별로 파일을 여러 벌 저장하고, 프론트에 `srcset`을 깔고, DB 스키마에 변형 목록을 둬야 합니다.
@@ -25,6 +28,9 @@
 **Go 변환 서버를 걷어내고 이미지 변환을 Cloudflare Image Transformations에 맡깁니다.**
 
 원본은 R2에 그대로 두고, 전달할 때 URL에 변환 파라미터를 붙입니다.
+<img width="940" height="740" alt="ADR-011-후-Cloudflare" src="https://github.com/user-attachments/assets/295a20fc-166e-45ff-b59d-bc6d4c571ba5" />
+
+
 
 ```
 https://cdn.moadong.com/cdn-cgi/image/format=auto,width=480,height=600,fit=crop/<원본 경로>
