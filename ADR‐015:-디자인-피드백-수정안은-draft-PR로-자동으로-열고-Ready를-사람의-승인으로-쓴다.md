@@ -32,7 +32,7 @@ GitHub은 `GITHUB_TOKEN`으로 일으킨 이벤트로는 새 워크플로 실행
 - `frontend-ci`·`chromatic`의 `pull_request`에 `ready_for_review`를 더합니다. 기본 트리거(`opened`·`synchronize`·`reopened`)만으로는 Ready를 눌러도 돌지 않습니다. `harry-review`는 이미 들어 있습니다.
 - 시크릿을 쓰는 job은 draft PR에서 돌지 않게 막습니다. `chromatic`에 `draft == false` 조건을 더하고, `harry-review`의 답글 job(`harry-reply`)에도 리뷰 job과 같은 조건을 더합니다. `GITHUB_TOKEN`이 막는 건 봇이 일으킨 이벤트뿐이라, draft에서 사람이 Update branch를 누르거나 닫았다 다시 열거나 harry 스레드에 답글을 달면 시크릿 job이 검토 전 코드를 실행할 수 있기 때문입니다. `frontend-ci`는 읽기 토큰만 쓰고 시크릿이 없어 draft에서도 돕니다.
 - verify job은 마크다운(`.md`) 변경이 든 패치를 거부합니다. `frontend/src` 안에도 `CLAUDE.md`가 있고, Ready 뒤 harry 같은 에이전트가 이 파일을 지시로 읽기 때문입니다.
-- PR 제목·본문도 에이전트가 쓴 글이 그대로 올라갑니다. 링크 방식에서는 사람이 원문을 붙여 넣으며 봤지만, 자동으로 열면 렌더링된 화면만 봅니다. 그래서 verify가 화면에 안 보이는 마크업(`<`로 시작하는 HTML 주석·태그, `[이름]: ...` 링크 참조 줄)을 거부하고, 제한 없는 Bash와 쓰기 토큰을 쥐는 `harry-rule-suggest`는 `design/*` PR에서 돌지 않게 합니다. 마크업 검사는 목록 방식이라 빠진 경로가 있을 수 있어, 피해가 큰 job을 빼는 쪽이 본 방어입니다.
+- PR 제목·본문도 에이전트가 쓴 글이 그대로 올라갑니다. 링크 방식에서는 사람이 원문을 붙여 넣으며 봤지만, 자동으로 열면 렌더링된 화면만 봅니다. 그래서 verify가 본문 형식(표·제목·Close 줄)에 필요 없는 구문, 곧 `<`(HTML), `]:`(참조 정의·각주), `](`(링크·이미지)와 유니코드 Cf 서식 문자(태그 문자·제로폭·양방향 제어)를 통째로 거부하고, 제한 없는 Bash와 쓰기 토큰을 쥐는 `harry-rule-suggest`는 `design/*` PR에서 돌지 않게 합니다. 처음에는 숨길 자리(줄 머리 참조 정의 등)를 하나씩 막았는데 인용·목록 안 참조 정의, 링크 제목, 태그 문자로 우회돼서 형식에 없는 구문을 통째로 막는 쪽으로 바꿨습니다. 그래도 렌더러와 검사의 차이가 남을 수 있어, 피해가 큰 job을 빼는 쪽이 본 방어입니다.
 - 레포 설정 **Allow GitHub Actions to create and approve pull requests**를 켭니다. 꺼져 있으면 `GITHUB_TOKEN`으로 PR을 만들 수 없습니다(2026-11-07 기준 꺼짐). 조직 설정에서 막혀 있으면 레포에서 켤 수 없으니 조직 설정부터 확인합니다.
 
 **다른 대안들:**
