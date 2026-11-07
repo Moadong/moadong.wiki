@@ -68,7 +68,7 @@ GitHub은 `GITHUB_TOKEN`으로 일으킨 이벤트로는 새 워크플로 실행
 
 ## 남은 일
 
-- 레포 설정 켜기(관리자, 조직 설정 확인 포함).
+- ~~레포 설정 켜기~~ 2026-11-07 완료. 조직 설정에서 켜면 조직의 모든 레포에 바로 적용돼서, `moadong` 외 5개 레포(`moadong-react-native`·`gitops-moadong`·`moadong-be`·`everytime-crawler`·`.github`)는 레포 설정에서 다시 껐습니다. 새 레포를 만들면 기본으로 켜진 상태일 수 있으니 확인합니다.
 - main 릴리스 후 테스트 이슈로 확인: draft PR이 열리는지, 열린 직후 `frontend-ci`·`chromatic`·`harry-review`가 안 도는지, Ready 뒤에는 도는지, 재실행 시 draft로 돌아가는지.
 - `sentry-fix`도 같은 링크 방식이라 결과를 보고 같은 구조로 옮길지 정합니다.
 - Vercel 프리뷰 빌드 환경변수에 시크릿이 있는지는 확인하지 않았습니다. 있다면 이 결정과 별개로 #2318부터 있던 노출입니다.
