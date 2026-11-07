@@ -1,0 +1,81 @@
+> 작성일: 2026-11-07 | 상태: Accepted<br/>
+  결정일자: 2026-11-07
+
+> 요약
+> - 문제: 디자인 피드백 자동화는 수정 브랜치를 올린 뒤 "PR 만들기" 링크만 이슈에 남깁니다. 사람이 diff를 보고, 링크를 누르고, 본문을 붙여 넣어야 PR이 생깁니다. 최종 판단은 PR에서 하고 싶은데 PR까지 가는 길이 수동입니다.
+> - 결정: 워크플로가 `GITHUB_TOKEN`으로 **draft PR을 자동으로 엽니다.** 이 토큰으로 일으킨 이벤트는 다른 워크플로를 실행하지 않으므로, 시크릿을 쓰는 CI는 사람이 **Ready for review**를 누를 때 처음 돕니다.
+> - 결과: 사람이 하는 일은 "PR에서 diff·프리뷰 보고 Ready 누르기 또는 닫기" 하나가 됩니다. 사람이 보기 전에는 시크릿 옆에서 에이전트 코드를 실행하지 않는다는 #2318의 원칙은 그대로입니다.
+
+## 왜 이 결정이 필요했나요?
+
+디자이너가 실서비스에서 툴바(`agentation`)로 메모를 남기면 이슈가 생기고, `design-feedback.yml`이 에이전트로 스타일을 고칩니다(#2073). 11월 초 이 워크플로를 세 job으로 나눴습니다(#2318).
+
+- `analyze`: 에이전트가 읽기 토큰만 들고 패치와 PR 문구를 파일로 남깁니다.
+- `verify`: 시크릿·sudo 없이 패치를 적용해 타입체크·린트를 돌립니다.
+- `publish`: 에이전트 없이 `design/<이슈번호>` 브랜치를 push하고, 이슈에 compare 링크와 "PR 만들기" 링크를 댓글로 답니다.
+
+PR을 자동으로 열지 않은 이유는 CI입니다. PR이 열리면 사람이 diff를 보기 전에 `chromatic`(`CHROMATIC_PROJECT_TOKEN`)과 `harry-review`(Claude 토큰)가 에이전트가 쓴 코드를 시크릿과 함께 실행합니다. 이슈 본문에는 동아리 소개처럼 누구나 쓸 수 있는 화면 텍스트가 섞여 들어오기 때문에, 에이전트가 조작된 코드를 쓸 가능성을 전제로 했습니다.
+
+2026-11-07 테스트 이슈(#2354)로 처음 끝까지 돌려 보니, 이 구조는 안전하지만 PR까지 가는 길이 길었습니다. diff 링크를 열고, PR 링크를 누르고, 접힌 본문을 복사해 붙여 넣어야 합니다. 판단은 결국 PR 화면에서 하는데, 그 화면을 사람이 손으로 만들어야 했습니다.
+
+<br />
+
+## 어떤 결정을 내렸나요?
+
+**`publish` job이 `GITHUB_TOKEN`으로 draft PR을 열고, 사람이 Ready for review를 누르는 순간을 CI 실행 승인으로 씁니다.**
+
+GitHub은 `GITHUB_TOKEN`으로 일으킨 이벤트로는 새 워크플로 실행을 만들지 않습니다(`workflow_dispatch`·`repository_dispatch` 제외). 그래서 이 토큰으로 연 PR의 `opened`, 다시 push한 `synchronize`로는 `frontend-ci`·`chromatic`·`harry-review`가 돌지 않습니다. 사람이 Ready for review를 누르면 그 `ready_for_review` 이벤트는 사람이 일으킨 것이라 워크플로가 돕니다.
+
+- `publish`는 브랜치를 push한 뒤 열린 PR이 없으면 `gh pr create --draft`로 엽니다. 제목·본문은 에이전트가 남긴 `pr-title.txt`·`pr-body.md`를 그대로 씁니다. 이슈에는 PR 링크만 답니다.
+- 라벨을 다시 붙여 재실행하면, 이미 열린 PR이 Ready 상태일 때 **push보다 먼저 draft로 돌린** 뒤 브랜치를 새 결과로 덮고 제목·본문을 바꿉니다. 사람이 Ready를 눌렀던 PR이라도 코드가 바뀌면 다시 승인을 받아야 하고, 검토 안 된 코드가 Ready 상태로 올라가는 틈이 없습니다.
+- 열린 PR은 이 레포 브랜치 PR만 찾습니다. `gh pr list --head`는 브랜치 이름만 봐서 포크에 같은 이름(`design/<번호>`)으로 먼저 연 PR까지 잡기 때문입니다.
+- `frontend-ci`·`chromatic`의 `pull_request`에 `ready_for_review`를 더합니다. 기본 트리거(`opened`·`synchronize`·`reopened`)만으로는 Ready를 눌러도 돌지 않습니다. `harry-review`는 이미 들어 있습니다.
+- 시크릿을 쓰는 job은 draft PR에서 돌지 않게 막습니다. `chromatic`에 `draft == false` 조건을 더하고, `harry-review`의 답글 job(`harry-reply`)에도 리뷰 job과 같은 조건을 더합니다. `GITHUB_TOKEN`이 막는 건 봇이 일으킨 이벤트뿐이라, draft에서 사람이 Update branch를 누르거나 닫았다 다시 열거나 harry 스레드에 답글을 달면 시크릿 job이 검토 전 코드를 실행할 수 있기 때문입니다. `frontend-ci`는 읽기 토큰만 쓰고 시크릿이 없어 draft에서도 돕니다.
+- verify job은 마크다운(`.md`) 변경이 든 패치를 거부합니다. `frontend/src` 안에도 `CLAUDE.md`가 있고, Ready 뒤 harry 같은 에이전트가 이 파일을 지시로 읽기 때문입니다.
+- 레포 설정 **Allow GitHub Actions to create and approve pull requests**를 켭니다. 꺼져 있으면 `GITHUB_TOKEN`으로 PR을 만들 수 없습니다(2026-11-07 기준 꺼짐). 조직 설정에서 막혀 있으면 레포에서 켤 수 없으니 조직 설정부터 확인합니다.
+
+**다른 대안들:**
+
+- ❌ 지금처럼 링크만 달기: 안전하지만 PR을 손으로 만들어야 합니다. 이번 결정이 풀려는 문제 그대로입니다.
+- ❌ harry App 토큰으로 PR 열기: 레포 설정은 안 바꿔도 되지만, App 토큰 이벤트는 워크플로를 실행하므로 PR이 열리자마자 시크릿을 쓰는 CI가 돕니다. #2318에서 막은 것을 되돌리는 셈입니다.
+- ❌ ready 상태 PR을 `GITHUB_TOKEN`으로 열기: CI가 안 도는 건 같지만, "사람이 봤다"는 신호가 없습니다. CI를 돌리려면 닫았다 다시 열거나 커밋을 올려야 합니다. draft → Ready 전환은 이 신호를 GitHub 기본 동작으로 줍니다.
+- ❌ 모든 CI를 draft에서 막기: `frontend-ci`는 시크릿이 없어 막을 이유가 없고, 사람이 연 draft PR의 타입체크·테스트 피드백까지 사라집니다. 시크릿을 쓰는 `chromatic`·harry만 막습니다.
+
+<br />
+
+## 어떤 효과가 있나요?
+
+**장점:**
+
+- 사람은 PR 화면 하나에서 diff·Vercel 프리뷰를 보고 Ready를 누르거나 닫습니다. 링크 복사·본문 붙여 넣기가 없어집니다.
+- 시크릿을 쓰는 워크플로는 Ready 뒤에서만 돕니다. 경계가 "PR을 여는 사람"에서 "Ready를 누르는 사람"으로 옮겨 갔을 뿐입니다.
+- 재실행으로 코드가 바뀌면 push 전에 draft로 돌아가서, 승인된 PR 위로 검토 안 된 코드가 올라가지 않습니다.
+
+**단점/트레이드오프:**
+
+- 레포 설정은 레포 전체에 걸립니다. `pull-requests: write`를 받은 다른 워크플로도 PR을 만들고 승인할 수 있게 됩니다. 기본 워크플로 권한이 `read`라 명시적으로 권한을 받은 job만 해당하고, develop-fe에는 승인을 요구하는 ruleset이 없어 승인 우회로 생기는 차이는 지금은 없습니다.
+- `pr-auto-label`(`opened`)이 bot이 연 PR에서는 돌지 않습니다. 사람이 PR을 수정하면(`edited`) 그때 붙습니다.
+- 사람이 연 draft PR도 이제 Ready 전에는 `chromatic`이 돌지 않습니다. Storybook 시각 검사는 Ready 뒤에 받습니다. `frontend-ci`는 Ready를 누를 때 한 번 더 돕니다.
+- Vercel 프리뷰는 Actions가 아니라 Vercel 앱이 브랜치 push 때 빌드하므로 draft 단계에서도 에이전트 코드를 빌드합니다. #2318부터 이미 그랬고 이번 결정으로 바뀌지 않습니다.
+
+<br />
+
+## 되돌릴 조건
+
+- draft 단계(Ready 전)에 시크릿을 쓰는 워크플로가 하나라도 실행되면 즉시 링크 방식으로 돌아갑니다. 예: 누군가 `pull_request_target`이나 `pull_request` 외 트리거로 시크릿 워크플로를 추가한 경우, GitHub이 `GITHUB_TOKEN` 이벤트 규칙을 바꾼 경우.
+- 다른 이유로 레포 설정 "Allow GitHub Actions to create and approve pull requests"를 꺼야 하면 링크 방식으로 돌아갑니다.
+
+## 남은 일
+
+- 레포 설정 켜기(관리자, 조직 설정 확인 포함).
+- main 릴리스 후 테스트 이슈로 확인: draft PR이 열리는지, 열린 직후 `frontend-ci`·`chromatic`·`harry-review`가 안 도는지, Ready 뒤에는 도는지, 재실행 시 draft로 돌아가는지.
+- `sentry-fix`도 같은 링크 방식이라 결과를 보고 같은 구조로 옮길지 정합니다.
+- Vercel 프리뷰 빌드 환경변수에 시크릿이 있는지는 확인하지 않았습니다. 있다면 이 결정과 별개로 #2318부터 있던 노출입니다.
+
+## 참고
+
+- #2073 디자인 피드백 → PR 자동화 도입
+- #2318 에이전트를 쓰기 토큰 없이 돌리고 사람이 diff를 본 뒤 PR을 열게 함
+- #2354 첫 종단 테스트 이슈
+- #2357 이 결정의 구현 이슈
+- [GitHub Docs: Triggering a workflow from a workflow](https://docs.github.com/en/actions/using-workflows/triggering-a-workflow#triggering-a-workflow-from-a-workflow)
