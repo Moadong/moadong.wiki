@@ -50,7 +50,9 @@ PR을 자동으로 열지 않은 이유는 CI입니다. PR이 열리면 사람�
 
 - 사람은 PR 화면 하나에서 diff·Vercel 프리뷰를 보고 Ready를 누르거나 닫습니다. 링크 복사·본문 붙여 넣기가 없어집니다.
 - 시크릿을 쓰는 워크플로는 Ready 뒤에서만 돕니다. 경계가 "PR을 여는 사람"에서 "Ready를 누르는 사람"으로 옮겨 갔을 뿐입니다.
-- 재실행으로 코드가 바뀌면 push 전에 draft로 돌리고, 조회와 push 사이에 Ready가 눌렸을 경우를 위해 push 뒤에도 한 번 더 확인합니다. 승인된 PR 위로 검토 안 된 코드가 올라가지 않습니다.
+- 재실행으로 코드가 바뀌면 이 브랜치를 head로 쓰는 이 레포의 Ready PR을 **대상 브랜치와 상관없이 모두** push 전과 후에 draft로 돌립니다(조회와 push 사이에 Ready가 눌릴 수 있어서). 제목·본문 수정과 새로 열기는 develop-fe 대상 PR에만 합니다.
+- 남는 틈: 조회와 push 사이에 Ready가 눌리면 그 순간 만들어진 승인 대기 실행의 payload에는 `draft: false`가 남아, 누가 그 실행을 승인하면 시크릿 job이 돌 수 있습니다. 이슈 댓글에서 "Approve workflows to run은 누르지 마세요"로 안내합니다. Ready를 누르면 필요한 실행이 다 생기므로 승인 버튼은 쓸 일이 없습니다.
+- 에이전트가 쓴 본문의 닫기 키워드(`Close #N` 등)는 이 이슈 번호만 허용합니다. 머지 때 close-issue 워크플로가 본문의 번호를 모두 닫기 때문입니다.
 
 **단점/트레이드오프:**
 
@@ -83,5 +85,5 @@ PR을 자동으로 열지 않은 이유는 CI입니다. PR이 열리면 사람�
 - #2318 에이전트를 쓰기 토큰 없이 돌리고 사람이 diff를 본 뒤 PR을 열게 함
 - #2354 첫 종단 테스트 이슈
 - #2357 이 결정의 구현 이슈
-- #2360 리뷰 반영(전제 정정, push 뒤 재확인, 대상 브랜치 필터)
+- #2360 리뷰 반영(전제 정정, push 전후 모든 Ready PR 되돌리기, 닫기 키워드 제한)
 - [GitHub Docs: Triggering a workflow from a workflow](https://docs.github.com/en/actions/using-workflows/triggering-a-workflow#triggering-a-workflow-from-a-workflow)
