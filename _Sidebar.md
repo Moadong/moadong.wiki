@@ -22,6 +22,7 @@
   <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90013:-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B3%80%ED%99%98%EC%9D%80-Cloudflare%EA%B0%80-%EC%9B%90%EB%B3%B8%EC%97%90%EC%84%9C-%ED%95%9C%EB%8B%A4">ADR-013: 이미지 변환은 Cloudflare가 원본에서 한다</a></li>
   <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90014:-iOS-%EC%95%B1%EC%9D%80-UIScene-%EC%83%9D%EB%AA%85%EC%A3%BC%EA%B8%B0%EB%A5%BC-%EC%93%B0%EA%B3%A0-URL-%EC%B2%98%EB%A6%AC%EB%8A%94-AppDelegate%EC%97%90-%EB%91%94%EB%8B%A4">ADR-014: iOS 앱은 UIScene 생명주기를 쓰고 URL 처리는 AppDelegate에 둔다</a></li>
   <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90015:-%EB%94%94%EC%9E%90%EC%9D%B8-%ED%94%BC%EB%93%9C%EB%B0%B1-%EC%88%98%EC%A0%95%EC%95%88%EC%9D%80-draft-PR%EB%A1%9C-%EC%9E%90%EB%8F%99%EC%9C%BC%EB%A1%9C-%EC%97%B4%EA%B3%A0-Ready%EB%A5%BC-%EC%82%AC%EB%9E%8C%EC%9D%98-%EC%8A%B9%EC%9D%B8%EC%9C%BC%EB%A1%9C-%EC%93%B4%EB%8B%A4">ADR-015: 디자인 피드백 수정안은 draft PR로 자동으로 열고 Ready를 사람의 승인으로 쓴다</a></li>
+  <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90016:-%EB%94%94%EC%9E%90%EC%9D%B8-%ED%94%BC%EB%93%9C%EB%B0%B1-%EC%9E%90%EB%8F%99%ED%99%94%EB%8A%94-%EC%8A%A4%ED%83%80%EC%9D%BC%EC%9D%84-%EB%84%98%EC%96%B4-%ED%94%84%EB%A1%A0%ED%8A%B8-%EB%A1%9C%EC%A7%81%EA%B9%8C%EC%A7%80-%EA%B3%A0%EC%B9%9C%EB%8B%A4">ADR-016: 디자인 피드백 자동화는 스타일을 넘어 프론트 로직까지 고친다</a></li>
 </ul>
 
 
