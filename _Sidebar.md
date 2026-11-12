@@ -41,6 +41,9 @@
     <li><a href="https://github.com/pknu-wap/Moadong/wiki/%EB%B0%B1%EC%97%94%EB%93%9C-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EC%82%AC%EC%9A%A9-%EB%B0%8F-%EC%9D%B4%EC%9C%A0"</a>[BE] 사용한 라이브러리</li>
     <li><a href="https://github.com/pknu-wap/Moadong/wiki/%EB%B0%B1%EC%97%94%EB%93%9C-%EA%B0%9C%EB%B0%9C-%EC%BB%A8%EB%B2%A4%EC%85%98"</a>[BE] 개발 컨벤션</li>
   </ul>
+  <h2>🤖 운영 기록</h2>
+  <ul>
+    <li><a href="https://github.com/Moadong/moadong/wiki/%5B%EC%9A%B4%EC%98%81%5D-harry-%EB%A6%AC%EB%B7%B0%EB%B4%87-%ED%86%A0%ED%81%B0%C2%B7%EB%B9%84%EC%9A%A9-%EC%9B%94%EA%B0%84-%EA%B8%B0%EB%A1%9D">harry 리뷰봇 토큰·비용 월간 기록</a></li>
+  </ul>
+
 </nav>
-
-
