@@ -24,6 +24,7 @@
   <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90015:-%EB%94%94%EC%9E%90%EC%9D%B8-%ED%94%BC%EB%93%9C%EB%B0%B1-%EC%88%98%EC%A0%95%EC%95%88%EC%9D%80-draft-PR%EB%A1%9C-%EC%9E%90%EB%8F%99%EC%9C%BC%EB%A1%9C-%EC%97%B4%EA%B3%A0-Ready%EB%A5%BC-%EC%82%AC%EB%9E%8C%EC%9D%98-%EC%8A%B9%EC%9D%B8%EC%9C%BC%EB%A1%9C-%EC%93%B4%EB%8B%A4">ADR-015: 디자인 피드백 수정안은 draft PR로 자동으로 열고 Ready를 사람의 승인으로 쓴다</a></li>
   <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90016:-%EB%94%94%EC%9E%90%EC%9D%B8-%ED%94%BC%EB%93%9C%EB%B0%B1-%EC%9E%90%EB%8F%99%ED%99%94%EB%8A%94-%EC%8A%A4%ED%83%80%EC%9D%BC%EC%9D%84-%EB%84%98%EC%96%B4-%ED%94%84%EB%A1%A0%ED%8A%B8-%EB%A1%9C%EC%A7%81%EA%B9%8C%EC%A7%80-%EA%B3%A0%EC%B9%9C%EB%8B%A4">ADR-016: 디자인 피드백 자동화는 스타일을 넘어 프론트 로직까지 고친다</a></li>
   <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90017:-%EB%A6%AC%EB%B7%B0%EB%B4%87%EC%9D%80-%EC%82%AC%EB%9E%8C%EC%9D%B4-%EB%B4%90%EC%95%BC-%ED%95%A0-PR%EC%9D%84-%ED%91%9C%EC%8B%9C%ED%95%98%EA%B3%A0-%EB%A8%B8%EC%A7%80%EB%8A%94-%EB%A7%89%EC%A7%80-%EC%95%8A%EB%8A%94%EB%8B%A4">ADR-017: 리뷰봇은 사람이 봐야 할 PR을 표시하고 머지는 막지 않는다</a></li>
+  <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90018%3A-%EB%94%94%EC%9E%90%EC%9D%B8-%ED%94%BC%EB%93%9C%EB%B0%B1-%EC%B6%94%EA%B0%80-%EC%88%98%EC%A0%95%EC%9D%80-PR-%EB%8C%93%EA%B8%80%EB%A1%9C-%EB%B0%9B%EC%95%84-%EA%B0%99%EC%9D%80-%EB%B8%8C%EB%9E%9C%EC%B9%98%EC%97%90-%EC%BB%A4%EB%B0%8B%EC%9D%84-%EB%8D%94%ED%95%9C%EB%8B%A4">ADR-018: 디자인 피드백 추가 수정은 PR 댓글로 받아 같은 브랜치에 커밋을 더한다</a></li>
 </ul>
 
 
