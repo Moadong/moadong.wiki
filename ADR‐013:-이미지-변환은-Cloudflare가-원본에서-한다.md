@@ -1,4 +1,4 @@
-> 작성일: 2026-09-28 | 수정일: 2026-10-01 | 상태: Proposed
+> 작성일: 2026-09-28 | 수정일: 2026-12-03 | 상태: Proposed
 
 관련: [ADR‐011: 이미지 변환은 자체 서버가 아니라 Cloudflare가 한다](https://github.com/Moadong/moadong/wiki/ADR%E2%80%90011:-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B3%80%ED%99%98%EC%9D%80-%EC%9E%90%EC%B2%B4-%EC%84%9C%EB%B2%84%EA%B0%80-%EC%95%84%EB%8B%88%EB%9D%BC-Cloudflare%EA%B0%80-%ED%95%9C%EB%8B%A4) · [ADR‐009: 웹뷰 이미지 업로드는 브리지를 경유하지 않는다](https://github.com/Moadong/moadong/wiki/ADR%E2%80%90009:-%EC%9B%B9%EB%B7%B0-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%97%85%EB%A1%9C%EB%93%9C%EB%8A%94-%EB%B8%8C%EB%A6%AC%EC%A7%80%EB%A5%BC-%EA%B2%BD%EC%9C%A0%ED%95%98%EC%A7%80-%EC%95%8A%EB%8A%94%EB%8B%A4)
 
@@ -144,6 +144,7 @@ Mixpanel 2025-10 ~ 2026-09 기준입니다.
 4. Go 서버 크론을 멈춥니다.
 5. DB의 `.webp` URL을 원본 확장자로 되돌립니다(백엔드). R2에서 같은 키의 원본을 찾아 그 확장자(jpg·jpeg·png, 대소문자 그대로)로 바꾸고, 원본이 없는 3개는 `.webp`로 둡니다. 이미 원본 URL인 9개(크론은 변환했지만 웹훅이 DB를 바꾸지 못한 것)는 그대로 둡니다. 활동사진 저장(`POST /feeds`)은 목록의 URL을 전부 R2에 HEAD로 확인해서 하나라도 없으면 요청 전체를 `FILE_NOT_FOUND`로 거절하므로, 없는 파일을 가리키게 하면 그 동아리는 활동사진을 고칠 수 없게 됩니다.
 6. 백엔드 변환 연동 코드를 제거합니다(`ImageConversionCompletedWebhookController`, `ImageConversionCompletedWebhookService`, `WebpMigrationService`, `ConversionBatchAdminController`와 관련 DTO, `static/dev/index.html`의 변환 배치 UI).
+   - 2026-12-03 #2486에서 제거했고 `backend/v1.12.0`으로 배포했습니다. 웹훅 `POST /api/webhook/conversion-batch`는 `SecurityConfig`의 `permitAll`에 걸려, 인증 없이 요청 한 번으로 모든 동아리의 로고·커버·활동사진 URL을 바꿀 수 있는 상태였습니다(배포 전 405, 배포 후 404). 단순 정리가 아니라 열려 있던 쓰기 경로를 닫는 작업이었습니다.
 7. Go 서버 레포를 아카이브합니다.
 
 1~3번은 소스와 관계없이 효과가 나서 먼저 합니다. 지금 모달은 품질 100 `.webp`(12MP 한 장 8.4MB)를 그대로 받으므로 1번이 한 번에 받는 장수를 1~3장으로 줄이고, 3번이 한 장을 약 0.6MB로 줄입니다. 2번은 홈 로고 합계를 11.35MB에서 약 0.3MB로 줄입니다. 09-29 이전에는 3번을 DB 되돌리기 뒤에 해야 했지만(품질 약 1짜리 소스를 2400px로 다시 인코딩하면 커지기만 합니다, ADR‐011 실측 +163%), 지금 소스는 품질 100이라 순서 제약이 없습니다.
