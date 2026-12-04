@@ -1,4 +1,4 @@
-> 작성일: 2026-12-05 | 상태: Proposed
+> 작성일: 2026-12-05 | 수정일: 2026-12-05 | 상태: Proposed
 
 관련: [ADR‐013: 이미지 변환은 Cloudflare가 원본에서 한다](https://github.com/Moadong/moadong/wiki/ADR%E2%80%90013:-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B3%80%ED%99%98%EC%9D%80-Cloudflare%EA%B0%80-%EC%9B%90%EB%B3%B8%EC%97%90%EC%84%9C-%ED%95%9C%EB%8B%A4) · [ADR‐011: 이미지 변환은 자체 서버가 아니라 Cloudflare가 한다](https://github.com/Moadong/moadong/wiki/ADR%E2%80%90011:-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B3%80%ED%99%98%EC%9D%80-%EC%9E%90%EC%B2%B4-%EC%84%9C%EB%B2%84%EA%B0%80-%EC%95%84%EB%8B%88%EB%9D%BC-Cloudflare%EA%B0%80-%ED%95%9C%EB%8B%A4) · #2489 · #2491 · #2496
 
@@ -60,7 +60,7 @@
 **다른 대안들:**
 
 - ❌ `srcset` 폭 표기 + `sizes`(`…1180w, …1840w`): 브라우저가 칸 폭 × DPR로 직접 고르는 표준 방식입니다. 그런데 `fit=scale-down`이라 원본이 단계보다 작으면 실제 파일 폭이 적어 둔 폭보다 작고, 브라우저는 적어 둔 폭으로 이미지의 기본 크기를 계산합니다. 지금 CSS(`width: auto; max-width: 100%`)에서는 960px 원본이 칸 358px가 아니라 291px로 그려졌습니다. 피하려면 이미지를 `width/height: 100%` + `object-fit: contain`으로 바꿔야 하는데, 그러면 `border-radius: 8px`가 사진이 아니라 칸 모서리에 걸려 사진 모서리가 각집니다. 원본 크기를 API로 받아 작은 단계를 빼는 방법도 있지만 백엔드 응답을 바꿔야 합니다. 활동사진에는 1180px보다 작은 원본(960·902·568px 등)이 섞여 있습니다.
-- ❌ Cloudflare `width=auto`: URL 하나로 Cloudflare가 Client Hints(`sec-ch-viewport-width`, `sec-ch-dpr`)를 보고 320·768·960·1200 중 하나를 고릅니다. Client Hints는 Chrome 계열만 보내고 Safari·iOS Safari·Firefox는 보내지 않아서(MDN BCD), 아이폰은 User-Agent 폴백으로 768px를 받습니다. 폰 모달에는 부족하고, 상한 1200은 데스크톱 모달에도 부족합니다. 기준이 칸이 아니라 화면 크기라 작은 칸에도 맞지 않습니다. 힌트를 받으려면 `Delegate-CH` 같은 사이트 옵트인도 필요합니다. `dpr` 옵션은 최대 2입니다.
+- ❌ Cloudflare `width=auto`: URL 하나로 Cloudflare가 Client Hints(`sec-ch-viewport-width`, `sec-ch-dpr`)를 보고 320·768·960·1200 중 하나를 고릅니다. Client Hints는 표준이 아니라 MDN에서 Experimental로 표시되는 기능이고, Chrome 계열만 보내며 Safari·iOS Safari·Firefox는 구현하지 않았습니다. 그래서 아이폰은 User-Agent 폴백으로 768px를 받습니다. 폰 모달에는 부족하고, 상한 1200은 데스크톱 모달에도 부족합니다. 기준이 칸이 아니라 화면 크기라 작은 칸에도 맞지 않습니다. 힌트를 받으려면 `Delegate-CH` 같은 사이트 옵트인도 필요합니다. `dpr` 옵션은 최대 2입니다.
 - ❌ 모든 용도에 `srcset`: 그리드·로고·썸네일은 기기별 필요 크기가 비슷해 얻는 바이트가 거의 없고, 칸마다 `sizes`를 써서 레이아웃이 바뀔 때마다 같이 고쳐야 합니다.
 - ❌ 폴백은 `onerror=redirect`만 믿기: 변환 오류와 월 한도 초과는 Cloudflare가 원본으로 307을 보내 해결되지만, 존에서 변환이 꺼지면 이 옵션도 동작하지 않습니다. 지금은 `<img>` 하나라 `fallbackToOriginal()`이 막지만, `<picture>`에서는 조건에 맞는 `<source>`가 `<img src>`보다 우선이라 `src`만 바꾸면 깨진 URL을 다시 받습니다(실측). 폴백을 안 고치면 지금 막혀 있는 경우가 다시 열립니다.
 - ⏸ 그대로 두기: 고장은 아닙니다. 폰이 더 받고 긴 세로 사진이 조금 덜 선명할 뿐입니다. 폰에서 모달을 얼마나 여는지 모르는 지금은 이 선택지와 비교할 근거가 부족해서, 상태를 Proposed로 둡니다.
@@ -91,6 +91,7 @@
 - `device_pixel_ratio`(#2496)에서 모달을 여는 폰의 DPR이 대부분 2 이하면 폰 폭을 낮춥니다(칸 358px × 2 = 716px, Pro Max 408px × 2 = 816px).
 - 원본 크기를 API로 받게 되면 `srcset` 폭 표기 방식을 다시 봅니다. 그때는 단계를 원본보다 크게 적지 않을 수 있습니다.
 - 모달 디자인에서 둥근 모서리가 빠지면 `srcset` 폭 표기 방식의 걸림돌이 사라집니다.
+- Safari가 `Sec-CH-DPR`·`Sec-CH-Viewport-Width`를 지원하면 Cloudflare `width=auto`를 다시 비교합니다. 지금 이 대안을 기각한 핵심 근거가 아이폰이 힌트를 보내지 않는다는 점입니다.
 
 <br />
 
@@ -119,4 +120,5 @@
 - [MDN: Responsive images (`srcset`, `sizes`, `<picture>`)](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images)
 - [Cloudflare Images: Make responsive images (`width=auto`)](https://developers.cloudflare.com/images/optimization/make-responsive-images/)
 - [Cloudflare Images: Features (`dpr`)](https://developers.cloudflare.com/images/optimization/features/)
-- [MDN browser-compat-data: `Sec-CH-DPR`, `Sec-CH-Viewport-Width`](https://github.com/mdn/browser-compat-data/tree/main/http/headers)
+- MDN 헤더 레퍼런스(아래쪽에 브라우저 호환성 표): [`Sec-CH-DPR`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-CH-DPR) · [`Sec-CH-Viewport-Width`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-CH-Viewport-Width) · [`Accept-CH`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-CH)
+- [MDN: HTTP Client hints 가이드](https://developer.mozilla.org/ko/docs/Web/HTTP/Guides/Client_hints)
