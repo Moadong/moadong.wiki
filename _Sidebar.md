@@ -26,6 +26,7 @@
   <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90017:-%EB%A6%AC%EB%B7%B0%EB%B4%87%EC%9D%80-%EC%82%AC%EB%9E%8C%EC%9D%B4-%EB%B4%90%EC%95%BC-%ED%95%A0-PR%EC%9D%84-%ED%91%9C%EC%8B%9C%ED%95%98%EA%B3%A0-%EB%A8%B8%EC%A7%80%EB%8A%94-%EB%A7%89%EC%A7%80-%EC%95%8A%EB%8A%94%EB%8B%A4">ADR-017: 리뷰봇은 사람이 봐야 할 PR을 표시하고 머지는 막지 않는다</a></li>
   <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90018%3A-%EB%94%94%EC%9E%90%EC%9D%B8-%ED%94%BC%EB%93%9C%EB%B0%B1-%EC%B6%94%EA%B0%80-%EC%88%98%EC%A0%95%EC%9D%80-PR-%EB%8C%93%EA%B8%80%EB%A1%9C-%EB%B0%9B%EC%95%84-%EA%B0%99%EC%9D%80-%EB%B8%8C%EB%9E%9C%EC%B9%98%EC%97%90-%EC%BB%A4%EB%B0%8B%EC%9D%84-%EB%8D%94%ED%95%9C%EB%8B%A4">ADR-018: 디자인 피드백 추가 수정은 PR 댓글로 받아 같은 브랜치에 커밋을 더한다</a></li>
   <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90019:-%EB%A7%81%ED%81%AC-%EB%AF%B8%EB%A6%AC%EB%B3%B4%EA%B8%B0%EB%8A%94-%ED%81%AC%EB%A1%A4%EB%9F%AC-%EC%9A%94%EC%B2%AD%EB%A7%8C-Edge-Middleware%EC%97%90%EC%84%9C-%EB%A7%8C%EB%93%A0%EB%8B%A4">ADR-019: 링크 미리보기는 크롤러 요청만 Edge Middleware에서 만든다</a></li>
+  <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90020:-%EB%AA%A8%EB%8B%AC-%EB%B3%B8-%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%8A%94-%ED%99%94%EB%A9%B4-%ED%8F%AD%EC%97%90-%EB%94%B0%EB%9D%BC-picture%EB%A1%9C-%EB%82%98%EB%88%A0-%EB%B0%9B%EB%8A%94%EB%8B%A4">ADR-020: 모달 본 이미지는 화면 폭에 따라 picture로 나눠 받는다</a></li>
 </ul>
 
 

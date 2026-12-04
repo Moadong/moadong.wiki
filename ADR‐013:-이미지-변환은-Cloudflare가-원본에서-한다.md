@@ -1,5 +1,7 @@
 > 작성일: 2026-09-28 | 수정일: 2026-12-03 | 상태: Proposed
 
+> ⚠️ 모달 본 이미지 크기는 #2489에서 2400px가 아니라 1840px로 바뀌었습니다. 폰과 데스크톱에 다른 크기를 주는 건은 [ADR‐020: 모달 본 이미지는 화면 폭에 따라 picture로 나눠 받는다](https://github.com/Moadong/moadong/wiki/ADR%E2%80%90020:-%EB%AA%A8%EB%8B%AC-%EB%B3%B8-%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%8A%94-%ED%99%94%EB%A9%B4-%ED%8F%AD%EC%97%90-%EB%94%B0%EB%9D%BC-picture%EB%A1%9C-%EB%82%98%EB%88%A0-%EB%B0%9B%EB%8A%94%EB%8B%A4)에서 다룹니다.
+
 관련: [ADR‐011: 이미지 변환은 자체 서버가 아니라 Cloudflare가 한다](https://github.com/Moadong/moadong/wiki/ADR%E2%80%90011:-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B3%80%ED%99%98%EC%9D%80-%EC%9E%90%EC%B2%B4-%EC%84%9C%EB%B2%84%EA%B0%80-%EC%95%84%EB%8B%88%EB%9D%BC-Cloudflare%EA%B0%80-%ED%95%9C%EB%8B%A4) · [ADR‐009: 웹뷰 이미지 업로드는 브리지를 경유하지 않는다](https://github.com/Moadong/moadong/wiki/ADR%E2%80%90009:-%EC%9B%B9%EB%B7%B0-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%97%85%EB%A1%9C%EB%93%9C%EB%8A%94-%EB%B8%8C%EB%A6%AC%EC%A7%80%EB%A5%BC-%EA%B2%BD%EC%9C%A0%ED%95%98%EC%A7%80-%EC%95%8A%EB%8A%94%EB%8B%A4)
 
 > 요약
