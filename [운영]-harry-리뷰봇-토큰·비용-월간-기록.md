@@ -1,5 +1,10 @@
 harry 리뷰봇(`.github/workflows/harry-review.yml`)이 매달 쓴 토큰과 비용을 쌓는 곳이에요. 결정 기록이 아니라 운영 기록이라 ADR이 아니라 여기에 둬요.
 
+## 왜 모으나
+
+- **유지·중단 판단 근거.** harry는 2026-07-28에 비용 때문에 한 번 꺼졌다가 09-28에 다시 켰어요. 다시 끌지 말지를 감이 아니라 월별 숫자로 정하려고 모아요. 월 합계와 잡별 합계의 추이를 봐요.
+- **비용 줄일 레버 찾기.** 줄인다면 어디를 줄일지 정하려고 모아요. 룰 파일을 통째로 넣는 방식, 모델 선택, 잡을 띄우는 트리거 중 무엇이 비용을 키우는지는 토큰 분해(모델별 캐시 읽기·캐시 생성·출력)와 잡별 중앙값으로 봐요.
+
 > ⚠️ `total_cost_usd`는 실청구액이 아니에요. harry는 구독 OAuth(`CLAUDE_CODE_OAUTH_TOKEN`)로 돌아서 구독 한도에서 차감되고, 이 값은 같은 사용량을 API 가격으로 환산한 거예요.
 
 ## 기록 방법
@@ -9,7 +14,7 @@ harry 리뷰봇(`.github/workflows/harry-review.yml`)이 매달 쓴 토큰과 �
 - 로그에서 실제 출력 줄만 잡으려면 `^\S+Z HARRY_USAGE (\{.*\})$`로 매칭해요(스크립트 원문 줄 제외).
 - 합계는 `total_cost_usd`와 `model_usage` 기준이에요. `usage`는 메인 루프만 세서 서브에이전트 호출이 빠져요.
 - result 메시지가 없는 실패 실행은 값이 `null`이라 "비용 미상" 건수로 따로 세요.
-- `HARRY_USAGE`는 PR 브랜치에 #2401이 들어 있어야 찍혀요. `develop/be` 기반 PR에는 아직 없어서 토큰 분해가 빠져요. 비용은 claude-code-action이 로그에 찍는 result 블록(`"type": "result"` 다음 `"total_cost_usd"`)에서 모든 브랜치 것을 잡을 수 있어요.
+- `HARRY_USAGE`는 PR 브랜치에 #2401이 들어 있어야 찍혀요. `develop/be` 기반 PR에는 [#2538](https://github.com/Moadong/moadong/pull/2538)이 머지되기 전까지 없어서 토큰 분해가 빠져요. 비용은 claude-code-action이 로그에 찍는 result 블록(`"type": "result"` 다음 `"total_cost_usd"`)에서 모든 브랜치 것을 잡을 수 있어요.
 - 수집 순서: 지난달 `harry-review.yml` 실행 중 `success`·`failure`만 골라 `gh run view <id> --log`로 받고, 잡 이름이 `harry-`로 시작하는 줄에서 위 두 값을 뽑아요. 일부 잡 로그가 `log not found`로 비어도 다른 잡 로그는 받아져요.
 
 ## 월간 기록
