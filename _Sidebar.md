@@ -31,6 +31,13 @@
 
 
 
+<h2>🧱 기술 스택 선정 이유</h2>
+<ul>
+  <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90004:-FE-%EA%B8%B0%EC%88%A0%EC%8A%A4%ED%83%9D-%EA%B2%B0%EC%A0%95(React---Typescript---styled%E2%80%90components)">ADR-004: FE 기술스택 결정 (React · TypeScript · styled-components)</a></li>
+  <li><a href="https://github.com/Moadong/moadong/wiki/ADR%E2%80%90005:-%EB%B0%B1%EC%97%94%EB%93%9C-%EC%8A%A4%ED%83%9D-%EC%84%A0%ED%83%9D-%EC%9D%B4%EC%9C%A0">ADR-005: 백엔드 스택 선택 이유</a></li>
+  <li><a href="https://github.com/Moadong/moadong/wiki/%5BFE%5D-%EC%83%81%ED%83%9C-%EA%B4%80%EB%A6%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EC%84%A0%EC%A0%95-%EC%9D%B4%EC%9C%A0-(Zustand)">[FE] 상태 관리 라이브러리 선정 이유 (Zustand)</a></li>
+</ul>
+
   <h2>🔍 FE 가이드</h2>
   <ul>
     <li><a href="https://github.com/pknu-wap/Moadong/wiki/%5BFE%5D-%EA%B0%9C%EB%B0%9C-%EC%BB%A8%EB%B2%A4%EC%85%98">[FE] 개발 컨벤션</a></li>
